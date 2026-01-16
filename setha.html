@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To Pretty Boy</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: #fff0f5; /* 淡粉色背景 */
+  }
+
+  h1 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    text-align: center;
+    color: #ff69b4; /* 标题粉色 */
+    transition: all 0.3s;
+  }
+
+  img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    transition: all 0.3s;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 20px;
+  }
+
+  button {
+    padding: 15px 30px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #ff69b4; /* 粉色按钮 */
+    color: white;
+    transition: all 0.3s;
+  }
+
+  .end-message {
+    margin-top: 20px;
+    font-size: 20px; /* 默认大小，点击时会加大 */
+    color: #ff1493;
+    text-align: center;
+    transition: all 0.3s;
+  }
+</style>
+</head>
+<body>
+
+<h1 id="title">Yy rok me vinh mao 🥺</h1>
+
+<img id="mainImage" src="rubti1.jpeg" alt="图片">
+<div class="buttons">
+  <button id="yesBtn">Yes💖</button>
+  <button id="changeBtn">No😔</button>
+</div>
+
+<div class="end-message" id="endMessage" style="display:none;">
+  <!-- 游戏结束显示 -->
+</div>
+
+<script>
+  const title = document.getElementById('title');
+  const mainImage = document.getElementById('mainImage');
+  const yesBtn = document.getElementById('yesBtn');
+  const changeBtn = document.getElementById('changeBtn');
+  const endMessage = document.getElementById('endMessage');
+
+  // 自定义轮换图片顺序
+  const images = [
+    "rubti1.jpeg",
+    "rubti2.jpeg",
+    "rubti3.jpeg",
+    "rubti4.jpeg",
+    "rubti5.jpeg",
+    "rubti5.jpeg",
+    "rubti5.jpeg",
+    "rubti5.jpeg",
+    "rubti5.jpeg",
+    "rubti5.jpeg",
+    "rubti5.jpeg",
+    "rubti5.jpeg",
+    "rubti5.jpeg",
+    "rubti5.jpeg",
+    "rubti5.jpeg",
+    "rubti5.jpeg",
+    "rubti5.jpeg",
+    "rubti5.jpeg",
+    "rubti5.jpeg",
+    "rubti5.jpeg",
+    "rubti5.jpeg",
+    "rubti5.jpeg",
+    "rubti5.jpeg",
+    "rubti5.jpeg",
+
+  ];
+
+  // 自定义右边按钮文字顺序
+  const messages = [
+    "No",
+    "Mix ban No jg😭",
+    "Lov yg start mdong tt🥹",
+    "som skol setha again🫶🏻",
+    "kom joch ng😔",
+    "Dach jit mes☹️",
+    "Dach jit mes☹️",
+    "Dach jit mes☹️",
+    "Dach jit mes☹️",
+    "Dach jit mes☹️",
+  ];
+
+  let currentImageIndex = 0; // 图片索引
+  let currentMessageIndex = 0; // 文字索引
+  let yesSize = 100; // 左边按钮初始大小
+  let changeSize = 100; // 右边按钮初始大小
+
+  // 点击右边按钮
+  changeBtn.addEventListener('click', () => {
+    // 按自定义顺序切换图片
+    currentImageIndex = (currentImageIndex + 1) % images.length;
+    mainImage.src = images[currentImageIndex];
+
+    // 按自定义顺序切换文字
+    currentMessageIndex = (currentMessageIndex + 1) % messages.length;
+    changeBtn.innerText = messages[currentMessageIndex];
+
+    // 右边按钮变小
+    changeSize = Math.max(changeSize - 10, 10);
+    changeBtn.style.transform = `scale(${changeSize/100})`;
+
+    // 左边按钮变大
+    yesSize += 10;
+    yesBtn.style.transform = `scale(${yesSize/100})`;
+  });
+
+  // 点击左边按钮
+  yesBtn.addEventListener('click', () => {
+    // 隐藏按钮
+    yesBtn.style.display = 'none';
+    changeBtn.style.display = 'none';
+    
+    // 隐藏标题
+    title.style.display = 'none';
+
+    // 显示结束动图和文字
+    mainImage.src = "End.gif"; // 自定义结束动图
+    endMessage.innerText = "Setha Laor jeang ke 💖😘"; // 自定义结束文字
+    endMessage.style.fontSize = "28px"; // 字体更大
+    endMessage.style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
